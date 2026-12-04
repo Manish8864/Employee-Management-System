@@ -116,7 +116,7 @@ const Register = () => {
           </Link>
         </div>
         <div className="demo-creds-modern">
-          <h4>🔑 Demo Login (Recruiter Access)</h4>
+          <h4>🔑 Demo Login</h4>
           <div className="demo-item">
             <strong>Email:</strong> <code>employee@ems.com</code>
           </div>
