@@ -20,6 +20,15 @@ const seedData = async () => {
         department: 'Management',
         phone: '9876543210',
         address: 'Head Office'
+      },
+      {
+        name: 'Demo Employee',
+        email: 'employee@ems.com',
+        password: 'EmpDemo@Secure2026',
+        role: 'employee',
+        department: 'Human Resources',
+        phone: '1234567890',
+        address: 'Demo Office'
       }
     ];
 
