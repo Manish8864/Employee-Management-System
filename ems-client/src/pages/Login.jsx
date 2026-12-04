@@ -82,6 +82,18 @@ const Login = () => {
         <div className="login-footer">
           Don't have an account? <Link to="/register" className="link-modern">Register here</Link>
         </div>
+        <div className="demo-creds-modern">
+          <h4>🔑 Demo Login (Recruiter Access)</h4>
+          <div className="demo-item">
+            <strong>Email:</strong> <code>employee@ems.com</code>
+          </div>
+          <div className="demo-item">
+            <strong>Password:</strong> <code>EmpDemo@Secure2026</code>
+          </div>
+          <p style={{ fontSize: '0.85rem', color: '#64748b', marginTop: '12px' }}>
+            Employee role — view-only access for demo purposes.
+          </p>
+        </div>
       </div>
     </div>
   );
