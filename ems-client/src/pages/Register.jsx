@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/axios';
+import { useAuth } from '../context/AuthContext';
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -13,6 +14,7 @@ const Register = () => {
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleChange = (e) => {
     setFormData({
@@ -29,8 +31,16 @@ const Register = () => {
 
     try {
       await api.post('/auth/register', { ...formData, role: 'employee' });
-      setMessage('Registration successful! Redirecting to login...');
-      setTimeout(() => navigate('/login'), 2000);
+      setMessage('Registration successful! Logging you in...');
+
+      // Auto-login after registration and redirect to dashboard
+      try {
+        await login(formData.email, formData.password);
+        navigate('/employee');
+      } catch (loginErr) {
+        // If auto-login fails, still go to login page
+        setTimeout(() => navigate('/login'), 2000);
+      }
     } catch (err) {
       setError(
         err.response?.data?.message ||
